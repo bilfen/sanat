@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dijital Sanatlar Atölyesi</title>
+<meta name="claude:search" content="Türkçe uygulamalı ders sayfası: öğrenci fotoğraf düzeltir, vektörel ve piksel tabanlı görselleri ayırır, afiş düzenler, mini vektörel çizim programında altı aracı kullanır kendi afişini ve piksel resmini yapar, süreli yarışa girer ve yazılı denemesi çözer. Lacivert ve krem zeminli, yedi seviyeli, bitirdikçe yenisi açılan, yıldız toplanan etkileşimli çalışma ve sınav tekrarı.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap">
+<style>
+:root{color-scheme:light;--navy:#1e1a4d;--indigo:#3b2a8c;--cream:#fff6ea;--card:#fffdf8;--ink:#1e1a4d;--soft:#575273;--gold:#ffc93c;--c:#5b3fd6}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.1;margin:0;text-wrap:balance}p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{min-height:46px;border:0;border-radius:14px;padding:9px 18px;font-weight:800;cursor:pointer;background:#ece6fb;color:var(--ink)}
+button:hover{filter:brightness(.96)}button:disabled{opacity:.45;cursor:default}
+button.go{background:var(--c);color:#fff}
+:focus-visible{outline:3px solid #ff6b57;outline-offset:2px}
+.wrap{max-width:1180px;margin:auto;padding-inline:max(16px,3vw)}
+[hidden]{display:none!important}
+svg text{font-family:"Baloo 2",Nunito,sans-serif}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#bar{background:var(--navy);color:#fff;position:sticky;top:0;z-index:5}
+#bar .wrap{display:flex;align-items:center;gap:12px;min-height:60px}
+#bar a{color:#fff;text-decoration:none;font:700 20px "Baloo 2",sans-serif;margin-right:auto}
+#nav{display:flex;gap:6px}#snd{background:#ffffff1f;color:#fff;font-size:15px;padding:6px 12px;min-height:44px}#snd[aria-pressed=true]{background:#2ad0b9;color:var(--navy)}#nav svg{display:block;margin:auto}#nav button:disabled{opacity:.55}
+#nav button{min-height:44px;width:44px;padding:0;background:#ffffff1f;color:#fff;border-radius:12px;line-height:1.05;font-size:17px}
+#nav button[aria-current=true]{background:#fff;color:var(--navy)}
+#nav button.ok{background:var(--gold);color:var(--navy)}
+#nav button.ok[aria-current=true]{box-shadow:inset 0 0 0 3px #fff}
+@media(max-width:560px){#bar .wrap{flex-wrap:wrap;padding-block:8px;gap:4px}#bar a{flex:1;font-size:18px}#nav{width:100%}#nav button{flex:1}}
+</style>
+<header id="bar"><div class="wrap"><a href="#giris">Dijital Sanatlar Atölyesi</a><button id="snd" aria-pressed="false">Ses: kapalı</button><nav id="nav" aria-label="İstasyonlar"></nav></div></header>
+
+<main id="home">
+<style>
+.hero{background:linear-gradient(150deg,#1e1a4d,#3b2a8c);color:#fff}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);align-items:center;gap:20px;padding-block:20px 26px}
+.hero h1{font-size:clamp(34px,5.4vw,56px);font-weight:800}
+.hero p{margin:14px 0 22px;color:#dcd6ff;max-width:34ch;font-size:18px}
+.hero button{background:var(--gold);color:var(--navy);font-size:19px;padding:12px 26px}
+.hero svg{width:100%;max-height:440px;touch-action:none}
+.hero small{display:block;margin-top:14px;color:#dcd6ff;font-size:15px}
+#list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;padding-block:28px 44px}
+#list button{display:grid;grid-template-columns:52px minmax(0,1fr);gap:4px 14px;text-align:left;background:var(--card);border-radius:20px;padding:18px;box-shadow:0 5px 0 var(--l);font-weight:600;align-content:start}
+#list b{grid-row:span 3;width:50px;height:50px;border-radius:50%;display:grid;place-items:center;background:var(--c);color:#fff;font:800 24px "Baloo 2",sans-serif}
+#list h2{font-size:21px;color:var(--c)}#list span{color:var(--soft);font-size:16px;line-height:1.4}
+.stars{display:inline-flex;gap:3px;align-items:center}.stars svg{width:22px;height:22px}
+#list button:last-child{grid-column:1/-1}#list button:disabled{opacity:1;background:#f0e8f0;box-shadow:0 5px 0 #ddd2df}#list button:disabled b{background:#8d84a3}#list button:disabled h2{color:#635b7a}#list button.now{outline:4px solid var(--gold);outline-offset:2px}
+@media(max-width:900px){#list{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){#list,.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-height:280px}}
+</style>
+<div class="hero"><div class="wrap">
+<div><h1>Bugün izlemek yok, yapmak var</h1>
+<p>Yedi seviyede fotoğraf düzelt, afiş tasarla, çizim araçlarını kullan. Bir seviyeyi bitir, sıradaki açılsın.</p>
+<button id="start">Başla</button>
+<small>Isınma: Yıldızın beyaz düğümlerini tutup çek.</small></div>
+<svg id="hs" viewBox="0 0 460 400" role="img" aria-label="Düğümleri sürüklenebilen altın yıldız, mor çizim tableti ve piksel küpler">
+<defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffe07a"/><stop offset="1" stop-color="#f3a81c"/></linearGradient><radialGradient id="g2" cx=".35" cy=".3"><stop stop-color="#8ff5e3"/><stop offset="1" stop-color="#0f9c89"/></radialGradient></defs>
+<ellipse cx="235" cy="352" rx="190" ry="28" fill="#15113b"/>
+<path d="M50 290 235 370 420 290V306L235 388 50 306z" fill="#3f27b0"/><path d="M50 290 235 214 420 290 235 370z" fill="#7d5cff"/><path d="M88 290 235 230 382 290 235 353z" fill="#9378ff"/>
+<circle cx="70" cy="90" r="32" fill="url(#g2)"/>
+<g id="px"></g>
+<path d="M392 60l7 18 18 7-18 7-7 18-7-18-18-7 18-7z" fill="#ffe07a"/>
+<ellipse cx="235" cy="292" rx="90" ry="18" fill="#5a3bd0"/>
+<g id="hstar"></g>
+<g transform="translate(330 268) rotate(-32)"><path d="M0 0 26-11H112V11H26z" fill="#ff6b57"/><path d="M26 0H112V11H26z" fill="#d9483a"/><path d="M0 0 26-11V11z" fill="#ffe9c9"/><path d="M0 0 10-4V4z" fill="#1e1a4d"/><path d="M100-11h12q8 0 8 11t-8 11h-12z" fill="#ffc93c"/></g>
+</svg>
+</div></div>
+<div class="wrap" id="list"></div>
+</main>
+
+<style>
+#app{padding-block:20px 48px}
+.head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 20px;margin-bottom:14px}
+.head h1{font-size:clamp(26px,3.4vw,36px);color:var(--c);margin-right:auto}
+.dots{display:flex;gap:7px}.dots i{width:14px;height:14px;border-radius:50%;background:#ddd4ec}.dots i.d{background:var(--c)}.dots i.n{background:var(--gold);box-shadow:0 0 0 3px var(--navy)}
+.work{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);gap:18px;align-items:start}
+.stage{background:var(--navy);border-radius:24px;padding:16px;display:grid;place-items:center;min-height:380px}
+.panel{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 5px 0 #eadfce;display:grid;gap:14px}
+.panel h2{font-size:25px}
+.panel h2:focus{outline:0}
+#ctrl{display:grid;gap:12px}
+#fb{border-radius:14px;padding:12px 14px;font-weight:700;background:#ece6fb}
+#fb.ok{background:#d3f5ec;color:#064d43}#fb.no{background:#ffe1dc;color:#7d1a10}#fb:empty{display:none}
+.row{display:flex;flex-wrap:wrap;gap:10px}.row button{flex:1 1 auto}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.two button.right{background:#0b7566;color:#fff;opacity:1}.two button.wrong{background:#ffe1dc;color:#7d1a10;text-decoration:line-through;opacity:1}
+label{font-weight:800;display:grid;gap:4px}input[type=range]{width:100%;height:34px;accent-color:var(--c);margin:0}
+input[type=text],textarea{width:100%;border:2px solid #cfc4e6;border-radius:12px;background:#fff;padding:10px 12px}
+.ph{position:relative;width:min(100%,430px);aspect-ratio:1;transition:transform .3s}
+.ph svg{position:absolute;inset:0;width:100%;height:100%;border-radius:10px;overflow:hidden}
+.zoom{display:grid;grid-template-columns:1fr 1fr;gap:14px;width:100%}
+.zoom figure{margin:0;color:#fff;text-align:center;font:800 24px "Baloo 2",sans-serif}
+.zoom canvas,.zoom svg{width:100%;aspect-ratio:1;background:#fff6ea;border-radius:14px;display:block}
+.art{width:min(100%,380px);max-height:400px}
+.poster{width:100%;max-width:400px;max-height:max(400px,calc(100vh - 175px));touch-action:none;border-radius:8px}
+.sw{display:flex;flex-wrap:wrap;gap:10px}.sw button{width:48px;height:48px;padding:0;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px #cfc4e6}.sw button[aria-pressed=true]{box-shadow:0 0 0 4px var(--navy)}
+.progs{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:100%}
+.progs button{min-height:92px;font-size:19px;background:#fffdf8;border-radius:18px}
+.progs button[aria-pressed=true]{background:var(--gold)}
+.tools{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;width:100%;margin-bottom:10px}
+.tools button{padding:6px 2px;font-size:14px;line-height:1.15;background:#ffffff1f;color:#fff;display:grid;justify-items:center;gap:2px}
+.tools button[aria-pressed=true]{background:var(--gold);color:var(--navy)}.tools svg{width:28px;height:28px}
+#ed{width:100%;touch-action:none;border-radius:12px;display:block;cursor:crosshair}
+.facts{margin:0;padding:0;list-style:none;display:grid;gap:10px}.facts li{background:#f1ecfd;border-radius:12px;padding:10px 14px}
+.big .stars svg{width:62px;height:62px}
+.model{background:#d3f5ec;color:#064d43;border-radius:14px;padding:12px 14px}
+.res{width:100%;display:grid;gap:8px}.res div{display:flex;justify-content:space-between;gap:10px;background:#ffffff1a;color:#fff;border-radius:12px;padding:10px 14px;font-weight:700}
+.res .tot{background:var(--gold);color:var(--navy);font:800 24px "Baloo 2",sans-serif}
+@media(max-width:860px){.tools{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:660px){.panel{order:-1}.work{grid-template-columns:minmax(0,1fr)}.stage{min-height:0;padding:12px}}
+@media(min-width:661px){.stage{position:sticky;top:76px}}
+#cat{width:76px;flex:none}.ttl{display:flex;align-items:center;gap:12px}.ttl h2{flex:1}
+#cat.ok{animation:hop .5s 2}#cat.no{animation:shk .35s}
+@keyframes hop{50%{transform:translateY(-14px) rotate(6deg)}}@keyframes shk{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.cf{position:fixed;z-index:9;width:11px;height:15px;pointer-events:none;animation:cf 1.3s cubic-bezier(.15,.6,.5,1) forwards}
+@keyframes cf{to{transform:translate(var(--x),var(--y)) rotate(var(--r));opacity:0}}
+.big .stars svg{animation:pop .5s backwards}.big .stars svg:nth-child(2){animation-delay:.25s}.big .stars svg:nth-child(3){animation-delay:.5s}@keyframes pop{0%{transform:scale(0) rotate(-90deg)}70%{transform:scale(1.3)}}
+.open{display:inline-block;background:var(--gold);color:var(--navy);border-radius:14px;padding:10px 18px;margin-top:16px;font:800 22px "Baloo 2",sans-serif}
+.drop{width:100%;display:grid;justify-items:center;gap:16px}.drop .art{max-height:min(290px,42vh)}
+.drag{touch-action:none;cursor:grab;position:relative;z-index:2;user-select:none}.drag.dg{pointer-events:none;cursor:grabbing;opacity:.85}
+.bins{width:100%}.bins button{min-height:74px;font-size:18px;background:#ffffff14;color:#fff;border:3px dashed #b9a9ff}.bins button.over{background:var(--gold);color:var(--navy)}.bins.six{grid-template-columns:repeat(3,minmax(0,1fr))}.bins.six button{min-height:60px;font-size:16px;padding:6px}
+.meter{height:26px;border-radius:13px;background:#ece6fb;overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--c);transition:width .15s}
+.pix{width:100%;height:min(400px,56vh);display:grid;place-items:center}.pix svg{touch-action:none;cursor:crosshair;background:#fff}
+.lamps{display:grid;grid-template-columns:1fr 1fr;gap:8px}.lamps span{border-radius:12px;padding:8px 12px;font-weight:800;background:#ece6fb;color:#5f5877}.lamps span.on{background:#0b7566;color:#fff}
+.race{width:100%;color:#fff;display:grid;gap:18px;text-align:center}.race h2{font-size:clamp(24px,3vw,32px);min-height:2.3em;display:grid;place-items:center}.race .meter{background:#ffffff24}.race .meter i{background:var(--gold);transition:width .1s linear}.race .two button{min-height:70px;font-size:18px;background:#fffdf8}.sc{display:flex;justify-content:space-between;font:800 22px "Baloo 2",sans-serif}
+</style>
+<main id="app" class="wrap" hidden></main>
+
+<script>
+{
+const $=i=>document.getElementById(i),app=$('app');
+const ST=[
+{id:'foto',t:'Fotoğraf tamiri',d:'Karanlık, soluk, yan duran fotoğrafları düzelt.',c:'#5b3fd6',l:'#d3c9fb',n:6,f:['<b>Parlaklık</b> fotoğrafın tamamını açar ya da koyulaştırır.','<b>Kontrast</b> açık ve koyu tonlar arasındaki farkı değiştirir.','<b>Kırpma</b> görselin istenmeyen kısımlarını çıkarır.','<b>Döndürme</b> yan ya da ters duran fotoğrafı düzeltir.']},
+{id:'vektor',t:'Vektörel mi, piksel mi?',d:'Büyüteçle yakından bak, doğru türü seç.',c:'#c93a2b',l:'#ffcfc8',n:8,f:['<b>Vektörel çizim</b> nokta, çizgi ve eğrilerden oluşur; büyütünce bozulmaz. Logo, ikon, afiş için uygundur.','<b>Piksel tabanlı görsel</b> küçük karelerden oluşur; büyütünce bulanıklaşır, kareler görünür. Fotoğraf böyledir.']},
+{id:'afis',t:'Afiş atölyesi',d:'Bozuk bir afişi dört tasarım ilkesiyle onar.',c:'#8f5f00',l:'#ffe39a',n:5,f:['<b>Vurgu:</b> En önemli ögeyi büyük ya da farklı yapmak.','<b>Zıtlık:</b> Açık ile koyuyu, büyük ile küçüğü yan yana koymak.','<b>Denge:</b> Ögeleri iki yana eşit dağıtmak.','<b>Hizalama:</b> Ögeleri aynı çizgiye göre düzgün sıralamak.']},
+{id:'program',t:'Programlar ve araçlar',d:'Vektörel çizim programlarını ve araç simgelerini tanı.',c:'#0b7566',l:'#b5eee2',n:8,f:['Vektörel çizim programları: <b>Inkscape</b> (ücretsiz), <b>Adobe Illustrator</b>, <b>CorelDRAW</b>.','Araçlar: <b>seçim, düğüm, kalem, şekil, doldurma, silgi</b>.']},
+{id:'cizim',t:'Hangi iş, hangi araç?',d:'Mini çizim programında doğru aracı seç ve kullan.',c:'#b81c63',l:'#fbc6de',n:7,f:['Yeni çizgi ya da şekil çizmek: <b>kalem ya da şekil aracı</b>','Şeklin köşelerini düzenlemek: <b>düğüm aracı</b>','Şeklin içini renklendirmek: <b>doldurma aracı</b>','Şekli seçip taşımak: <b>seçim aracı</b>','Hatalı çizgiyi silmek: <b>silgi aracı</b>. Silgi yoksa seçim aracıyla seç, <b>Delete</b> tuşuna bas.']},
+{id:'hiz',t:'Hız turu',d:'45 saniyede yapabildiğin kadar doğru cevap ver.',c:'#a83a00',l:'#ffcfae',n:1,f:[]},
+{id:'deneme',t:'Yazılı denemesi',d:'Beş soruyu yazarak cevapla, kendini kontrol et.',c:'#1e1a4d',l:'#cfcbe8',n:5}];
+const R=ST.map(s=>s.id).concat('sonuc');
+let P={};
+const KEY='dsa-1',save=()=>{try{localStorage.setItem(KEY,JSON.stringify(P))}catch(e){}};
+const pr=id=>P[id]??={i:0,err:0,best:0};
+const starPts=(cx,cy,R1,r)=>Array.from({length:10},(_,i)=>{const a=-Math.PI/2+i*Math.PI/5,q=i%2?r:R1;return[cx+q*Math.cos(a),cy+q*Math.sin(a)]});
+const str=p=>p.map(a=>a.map(v=>+v.toFixed(1)).join()).join(' ');
+const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';'),isOpen=id=>{const k=ST.findIndex(s=>s.id===id);return k<1||!!P.all||!!P[id]?.best||!!P[ST[k-1].id]?.best};
+const SP=str(starPts(12,12,11,5));
+const stars=n=>`<span class="stars" role="img" aria-label="${n} yıldız">${[1,2,3].map(k=>`<svg viewBox="0 0 24 24"><polygon points="${SP}" fill="${k<=n?'#ffc93c':'#d9d1e6'}" stroke="${k<=n?'#b97800':'#b9aecb'}"/></svg>`).join('')}</span>`;
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const pt=(svg,e)=>{const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());return[p.x,p.y]};
+const drag=(e,mv,up)=>{e.preventDefault();const id=e.pointerId,m=x=>x.pointerId===id&&mv(x),u=x=>{if(x.pointerId!==id)return;removeEventListener('pointermove',m);removeEventListener('pointerup',u);removeEventListener('pointercancel',u);up?.(x)};addEventListener('pointermove',m);addEventListener('pointerup',u);addEventListener('pointercancel',u)};
+const arrows={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
+const mix=a=>{a=[...a];for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+
+/* ortak çizimler */
+const scene=bin=>`<rect width="400" height="400" fill="#7fcdf2"/><rect y="150" width="400" height="120" fill="#b9e6f7"/><circle cx="66" cy="66" r="32" fill="#ffd23f"/><path d="M0 250 90 130 170 230 250 140 400 260V400H0z" fill="#5c8f86"/><path d="M0 280Q200 220 400 285V400H0z" fill="#58b368"/><path d="M0 330Q200 300 400 335V400H0z" fill="#3b8f4d"/>
+<path d="M243 330q60 8 48-52q-4-20-20-14q12 34-32 34z" fill="#d9731c"/><path d="M140 345q-8-90 54-104q64 10 58 104z" fill="#f28c28"/><path d="M196 241q56 14 56 104h-30q8-70-26-104z" fill="#d9731c"/><ellipse cx="194" cy="318" rx="27" ry="30" fill="#ffe3c2"/>
+<path d="M146 172 146 120 180 146z M242 172 242 120 208 146z" fill="#d9731c"/><path d="M153 158V134L171 148z M235 158V134L217 148z" fill="#ffb7a8"/><ellipse cx="194" cy="188" rx="53" ry="47" fill="#f28c28"/><path d="M186 142h16l-3 24h-10z" fill="#c25f10"/><ellipse cx="174" cy="184" rx="9" ry="11" fill="#fff"/><ellipse cx="214" cy="184" rx="9" ry="11" fill="#fff"/><circle cx="175" cy="186" r="6" fill="#222"/><circle cx="213" cy="186" r="6" fill="#222"/><path d="M187 203h14l-7 8z" fill="#8c2f39"/><path d="M194 211q-8 10-16 3M194 211q8 10 16 3M150 200l-30-6M150 208l-30 4M238 200l30-6M238 208l30 4" fill="none" stroke="#5a2a08" stroke-width="3" stroke-linecap="round"/><ellipse cx="168" cy="346" rx="22" ry="11" fill="#ffe3c2"/><ellipse cx="220" cy="346" rx="22" ry="11" fill="#ffe3c2"/>
+${bin?'<path d="M330 235h62l-7 120h-48z" fill="#6d7480"/><path d="M362 235h30l-7 120h-23z" fill="#525863"/><rect x="325" y="222" width="72" height="15" rx="5" fill="#8a919d"/><path d="M340 222l8-26 18 8 14-18 10 36z" fill="#efe9dc"/><path d="M345 255l5 84M362 255v84M378 255l-5 84" stroke="#3b404a" stroke-width="4"/>':''}`;
+const star2='<polygon points="'+str(starPts(75,78,62,27))+'" fill="#ffc93c" stroke="#b97800" stroke-width="5" stroke-linejoin="round"/>';
+const I={
+secim:['Seçim aracı','<path d="M5 2 20 12 13 13.500 9.500 20z" fill="currentColor"/>','Seçim aracı bir şekli seçer ve taşır.'],
+dugum:['Düğüm aracı','<path d="M4 19Q6 5 20 5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M1.500 16.500h5v5h-5zM17.500 2.500h5v5h-5zM5.500 6h5v5h-5z" fill="currentColor"/>','Düğüm aracı şeklin köşelerini düzenler.'],
+kalem:['Kalem aracı','<path d="M3 21l1.500-6L16 3.500 20.500 8 9 19.500z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 21l1.500-6 4.500 4.500zM14 5.500l4.500 4.500" fill="currentColor" stroke="currentColor"/>','Kalem aracı yeni bir çizgi çizer.'],
+sekil:['Şekil aracı','<rect x="2.500" y="9" width="12" height="12" rx="1" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="15.500" cy="8.500" r="6" fill="currentColor"/>','Şekil aracı yeni bir şekil çizer.'],
+doldur:['Doldurma aracı','<path d="M10 3l9 9-8 8-9-9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M3 11.500h15.500L11 19.500zM21 14.500q3 4 0 6-3-2 0-6z" fill="currentColor"/>','Doldurma aracı şeklin içini renklendirir.'],
+silgi:['Silgi aracı','<path d="M9 20 2.500 13.500 13 3l8 8-9 9z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M8 8l8 8 5-5-8-8zM8 19h14v2.200H8z" fill="currentColor"/>','Silgi aracı çizgiyi ya da şekli siler.']};
+const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k][1]}</svg>`;
+
+/* kedi, ses, konfeti */
+const cat=k=>`<g stroke="#1e1a4d" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"><path d="M18 46V12l22 14M82 46V12L60 26" fill="#f28c28"/><ellipse cx="50" cy="54" rx="37" ry="33" fill="#f28c28"/>${k==='ok'?'<path d="M27 52q7-11 14 0M59 52q7-11 14 0" fill="none"/><path d="M38 64h24q-2 16-12 16T38 64z" fill="#8c2f39"/>':k==='no'?'<circle cx="34" cy="50" r="5" fill="#1e1a4d"/><circle cx="66" cy="50" r="5" fill="#1e1a4d"/><path d="M25 38l13 4M75 38l-13 4M41 74q9-9 18 0" fill="none"/>':'<circle cx="34" cy="50" r="5" fill="#1e1a4d"/><circle cx="66" cy="50" r="5" fill="#1e1a4d"/><path d="M41 67q5 6 9 0 4 6 9 0" fill="none"/>'}<path d="M46 60h8l-4 4z" fill="#ffb7a8"/></g>`;
+const face=k=>{const c=$('cat');if(!c)return;c.innerHTML=cat(k);c.setAttribute('class','');void c.getBoundingClientRect();c.setAttribute('class',k)};
+let ac;const beep=n=>{if(!P.snd)return;try{ac??=new AudioContext();ac.resume();n.forEach((f,i)=>{const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.11;o.type='triangle';o.frequency.value=f;g.gain.setValueAtTime(.14,t);g.gain.exponentialRampToValueAtTime(.001,t+.24);o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.25)})}catch(e){}};
+const party=(n=26)=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;for(let i=0;i<n;i++){const c=document.createElement('i');c.className='cf';c.style.cssText=`left:${20+Math.random()*60}vw;top:${35+Math.random()*15}vh;background:${['#ffc93c','#ff6b57','#2ad0b9','#7d5cff','#f272ae'][i%5]};--x:${(Math.random()-.5)*460}px;--y:${-160+Math.random()*560}px;--r:${Math.random()*900}deg`;document.body.append(c);setTimeout(()=>c.remove(),1350)}};
+const dragTo=el=>{el.onpointerdown=e=>{if(!$('next').hidden)return;const a=[e.clientX,e.clientY];let h=null;el.classList.add('dg');
+const at=x=>document.elementFromPoint(x.clientX,x.clientY)?.closest('#q button');
+drag(e,x=>{el.style.transform=`translate(${x.clientX-a[0]}px,${x.clientY-a[1]}px) scale(.7)`;const b=at(x);if(b!==h){h?.classList.remove('over');b?.classList.add('over');h=b}},x=>{h?.classList.remove('over');const b=x.type==='pointerup'&&at(x);el.classList.remove('dg');el.style.transform='';if(b)b.click()})}};
+/* ortak iskelet */
+const fb=(k,t)=>{const f=$('fb');f.className=k;f.innerHTML=t;face(k);if(k==='ok')beep([523,659,784]);if(k==='no')beep([220,180])};
+function shell(s,title,text,stage,ctrl){const p=pr(s.id);
+app.style.setProperty('--c',s.c);
+app.innerHTML=`<div class="head"><h1>Seviye ${ST.indexOf(s)+1}: ${s.t}</h1><div class="dots" role="img" aria-label="Görev ${p.i+1} / ${s.n}">${Array.from({length:s.n},(_,k)=>`<i class="${k<p.i?'d':k===p.i?'n':''}"></i>`).join('')}</div></div>
+<div class="work"><div class="stage" id="stage">${stage}</div><div class="panel"><div class="ttl"><h2 id="tt" tabindex="-1">${title}</h2><svg id="cat" viewBox="0 0 100 92" aria-hidden="true">${cat('')}</svg></div><p>${text}</p><div id="ctrl">${ctrl}</div><div id="fb" role="status"></div><button class="go" id="next" hidden>Devam</button></div></div>`;
+$('next').onclick=()=>{document.querySelectorAll('.cf').forEach(c=>c.remove());p.i++;save();show();$('tt')?.focus({preventScroll:true});scrollTo(0,0)}}
+const miss=(s,t)=>{pr(s.id).err++;save();fb('no',t)};
+const win=t=>{fb('ok',t);party();$('next').hidden=false;$('next').scrollIntoView({block:'nearest'})};
+function done(s){const p=pr(s.id),fresh=!p.best,n=s.id==='hiz'?(p.sc>=14?3:p.sc>=9?2:1):p.err<2?3:p.err<5?2:1;
+p.best=Math.max(p.best,n);save();nav();party(60);beep([523,659,784,1047,1319]);const k=ST.indexOf(s),nx=ST[k+1],facts=s.id==='hiz'?(p.bad?.length?p.bad.map(b=>esc(b[0])+': <b>'+esc(b[1])+'</b>'):['Hiç yanlış yapmadın!']):s.f;
+app.style.setProperty('--c',s.c);
+app.innerHTML=`<div class="head"><h1>Seviye ${k+1}: ${s.t}</h1></div><div class="work"><div class="stage big"><div style="text-align:center;color:#fff">${stars(n)}<h2 style="font-size:34px;margin-top:12px">${n===3?'Harika iş!':n===2?'Çok iyi!':'Seviye tamam!'}</h2><p style="margin-top:8px">${n<3?'Bir kez daha yaparsan üç yıldıza ulaşabilirsin.':'Üç yıldızın üçünü de aldın.'}</p>${s.id==='hiz'?`<p style="font-size:22px;font-weight:800">${p.sc} doğru · rekorun ${p.rec}</p>`:''}${fresh?`<div class="open">Seviye ${k+2} açıldı!</div>`:''}</div></div>
+<div class="panel"><h2>${s.id==='hiz'&&p.bad?.length?'Bunlara bir daha bak':'Aklında kalsın'}</h2><ul class="facts">${facts.map(x=>`<li>${x}</li>`).join('')}</ul><div class="row"><button id="again">Tekrar yap</button><button class="go" id="nx">Sıradaki: ${nx.t}</button></div></div></div>`;
+$('again').onclick=()=>{P[s.id]={...p,i:0,err:0};save();show()};$('nx').onclick=()=>go(nx.id)}
+
+/* 1 fotoğraf */
+const F=[
+{t:'Kedi karanlıkta kalmış',x:'Fotoğrafın tamamı çok koyu. Doğru ayarı bul, kediyi gün ışığına çıkar.',b:.28,c:1,r:0,ok:'Tamam! <b>Parlaklık</b> fotoğrafın ne kadar aydınlık ya da karanlık olduğunu değiştirir.'},
+{t:'Fotoğraf soluk ve gri',x:'Açık ve koyu yerler birbirine karışmış. Hangi ayar tonlar arasındaki farkı artırır?',b:1,c:.24,r:0,ok:'Tamam! <b>Kontrast</b> açık ve koyu tonlar arasındaki farkı değiştirir.'},
+{t:'Kedi yan yatmış',x:'Fotoğraf çekilirken telefon yan tutulmuş. Kediyi ayağa kaldır.',b:1,c:1,r:90,ok:'Tamam! <b>Döndürme</b> yan ya da ters duran fotoğrafı düzeltir.'},
+{t:'Çöp kutusu kadraja girmiş',x:'Kırp düğmesine bas, sonra kenardaki tutamakları sürükle. Çöp kutusu dışarıda, kedi içeride kalsın.',b:1,c:1,r:0,bin:1,ok:'Tamam! <b>Kırpma</b> görselin istenmeyen kısımlarını çıkarır.'},
+{t:'Her şey ters gitmiş',x:'Bu fotoğrafta birden fazla sorun var. Hepsini bulup düzelt.',b:.35,c:1,r:180,bin:1,ok:'Usta işi! Parlaklık, döndürme ve kırpmayı birlikte kullandın.'}];
+function esle(s){const T=[[45,-45,270],[-40,40,90],[40,45,180],[-45,-40,270]][Math.random()*4|0];let a=0,z=false;
+shell(s,'Hedef fotoğrafa benzet','Soldaki fotoğrafın aynısını yap. Benzerlik göstergesi yüzde 90 olunca görev tamam.',`<div class="zoom"><figure><svg id="tg" viewBox="0 0 400 400" role="img" aria-label="Hedef fotoğraf">${scene()}</svg>Hedef</figure><figure><svg id="mn" viewBox="0 0 400 400" role="img" aria-label="Senin fotoğrafın">${scene()}</svg>Seninki</figure></div>`,
+'<label>Parlaklık<input type="range" id="rb" min="-100" max="100" value="0"></label><label>Kontrast<input type="range" id="rc" min="-100" max="100" value="0"></label><button id="rot">Döndür 90°</button><div style="font-weight:800">Benzerlik: <span id="pc"></span></div><div class="meter"><i id="pb"></i></div>');
+const e=x=>Math.exp(x/100*1.6),set=(id,b,c,g)=>{$(id).style.filter=`brightness(${e(b)}) contrast(${e(c)})`;$(id).style.transform=`rotate(${g}deg)`};set('tg',...T);
+const up=end=>{if(z)return;const b=+$('rb').value,c=+$('rc').value;set('mn',b,c,a);const q=Math.round(Math.max(0,100-Math.abs(b-T[0])*.45-Math.abs(c-T[1])*.45-((a-T[2])%360?30:0)));$('pc').textContent='%'+q;$('pb').style.width=q+'%';if(end&&q>=90){z=true;['rb','rc','rot'].forEach(k=>$(k).disabled=true);win('Göz kararın çok iyi! Parlaklık, kontrast ve döndürmeyi birlikte ayarladın.')}};
+$('rb').oninput=$('rc').oninput=()=>up();$('rb').onchange=$('rc').onchange=()=>up(1);$('rot').onclick=()=>{a+=90;up(1)};up()}
+function foto(s,i){if(i>4)return esle(s);const m=F[i];let v={b:0,c:0,r:0,k:[0,0,400,400],on:false};
+shell(s,m.t,m.x,`<div class="ph" id="ph"><svg viewBox="0 0 400 400" id="im" role="img" aria-label="Kedi fotoğrafı">${scene(m.bin)}</svg><svg viewBox="0 0 400 400" id="ov" style="touch-action:none"></svg></div>`,
+`<label>Parlaklık<input type="range" id="rb" min="-100" max="100" value="0"></label><label>Kontrast<input type="range" id="rc" min="-100" max="100" value="0"></label><div class="two"><button id="rot">Döndür 90°</button><button id="crop" aria-pressed="false">Kırp</button></div><div class="two"><button id="rst">Sıfırla</button><button class="go" id="chk">Kontrol et</button></div>`);
+const e=x=>Math.exp(x/100*1.6);let ang=m.r;
+const draw=()=>{$('im').style.filter=`brightness(${m.b*e(v.b)}) contrast(${m.c*e(v.c)})`;$('ph').style.transform=`rotate(${ang}deg)`;
+const[l,t,r,b]=v.k;$('im').style.clipPath=v.on?'none':`inset(${t/4}% ${100-r/4}% ${100-b/4}% ${l/4}%)`;
+$('ov').style.pointerEvents=v.on?'auto':'none';$('crop').setAttribute('aria-pressed',v.on);$('crop').textContent=v.on?'Kırpmayı uygula':'Kırp';
+if(!v.on){$('ov').innerHTML='';return}
+if(!$('ov').children.length){$('ov').innerHTML='<path id="sh" fill="#120e33" fill-opacity=".65" fill-rule="evenodd"/><rect id="fr" fill="none" stroke="#fff" stroke-width="3"/>'+['Sol','Üst','Sağ','Alt'].map((n,k)=>`<rect data-k="${k}" tabindex="0" role="slider" aria-label="${n} kenar" width="${k%2?70:26}" height="${k%2?26:70}" rx="11" fill="#ffc93c" stroke="#1e1a4d" stroke-width="3" style="cursor:pointer"/>`).join('');
+const set=(k,z)=>{const c=v.k;c[k]=clamp(z,k>1?c[k-2]+80:0,k>1?400:c[k+2]-80);draw()};
+$('ov').querySelectorAll('[data-k]').forEach(h=>{const k=+h.dataset.k;h.onpointerdown=ev=>drag(ev,x=>{const q=$('ph').getBoundingClientRect(),a=-ang*Math.PI/180,X=x.clientX-q.x-q.width/2,Y=x.clientY-q.y-q.height/2,z=400/q.width;set(k,200+z*(k%2?X*Math.sin(a)+Y*Math.cos(a):X*Math.cos(a)-Y*Math.sin(a)))});
+h.onkeydown=ev=>{const d=arrows[ev.key];if(d){ev.preventDefault();set(k,v.k[k]+(k%2?d[1]:d[0])*10)}}})}
+$('sh').setAttribute('d',`M0 0H400V400H0zM${l} ${t}V${b}H${r}V${t}z`);const f=$('fr');f.setAttribute('x',l);f.setAttribute('y',t);f.setAttribute('width',r-l);f.setAttribute('height',b-t);
+const mx=(l+r)/2,my=(t+b)/2,pos=[[l,my-35],[mx-35,t],[r-26,my-35],[mx-35,b-26]];$('ov').querySelectorAll('[data-k]').forEach((h,k)=>{h.setAttribute('x',pos[k][0]);h.setAttribute('y',pos[k][1]);h.setAttribute('aria-valuenow',Math.round(v.k[k]/4))})};
+$('rb').oninput=x=>{v.b=+x.target.value;draw()};$('rc').oninput=x=>{v.c=+x.target.value;draw()};
+$('rot').onclick=()=>{ang+=90;draw()};$('crop').onclick=()=>{v.on=!v.on;draw()};
+$('rst').onclick=()=>{v={b:0,c:0,k:[0,0,400,400],on:false};ang=m.r;$('rb').value=$('rc').value=0;fb('','');draw()};
+$('chk').onclick=()=>{const B=m.b*e(v.b),C=m.c*e(v.c),[l,t,r,b]=v.k,q=[];
+if(B<.72)q.push('Fotoğraf hâlâ karanlık. Tamamını açan ayarı dene.');else if(B>1.45)q.push('Fotoğraf fazla aydınlık oldu, biraz geri al.');
+if(C<.68)q.push('Tonlar hâlâ birbirine karışıyor. Açık-koyu farkını artır.');else if(C>1.7)q.push('Açık-koyu farkı fazla sertleşti, biraz geri al.');
+if(ang%360)q.push('Kedi henüz ayakta değil.');
+if(m.bin&&r>326)q.push('Çöp kutusu hâlâ görünüyor.');
+if(l>120||r<290||t>122||b<350)q.push('Kedinin bir kısmı kesildi, kırpmayı biraz genişlet.');
+if(q.length)miss(s,q.join(' '));else{v.on=false;draw();['rb','rc','rot','crop','rst','chk'].forEach(k=>$(k).disabled=true);win(m.ok)}};draw()}
+
+/* 2 vektör / piksel */
+const V=[null,
+{x:'Okul logosu hem küçük bir rozete hem de büyük bir afişe basılacak.',a:'v',y:'Vektörel çizim büyütünce de küçültünce de bozulmaz.',g:'<path d="M200 30 340 80V200Q330 320 200 375 70 320 60 200V80z" fill="#0f9c89"/><path d="M200 30 340 80V200Q330 320 200 375z" fill="#0b7566"/><path d="M200 60 312 100V200Q304 296 200 342 96 296 88 200V100z" fill="#fff6ea"/><path d="M110 170Q160 150 200 178 240 150 290 170V262Q240 242 200 270 160 242 110 262z" fill="#ffc93c"/><path d="M200 178Q240 150 290 170V262Q240 242 200 270z" fill="#f3a81c"/><polygon points="'+str(starPts(200,120,28,12))+'" fill="#ff6b57"/>'},
+{x:'Telefonla çekilmiş bir kedi fotoğrafı.',a:'p',y:'Fotoğraflar küçük karelerden, yani piksellerden oluşur.',g:'<rect x="20" y="10" width="360" height="380" fill="#fff"/><svg x="40" y="30" width="320" height="300" viewBox="0 0 400 375">'+scene()+'</svg>'},
+{x:'Bir uygulama için ikon çizilecek. Telefonda da dev ekranda da net görünmeli.',a:'v',y:'İkonlar her boyutta net kalsın diye vektörel çizilir.',g:'<rect x="50" y="50" width="300" height="300" rx="68" fill="#7d5cff"/><path d="M350 118V282a68 68 0 0 1-68 68H118z" fill="#5b3fd6"/><rect x="100" y="145" width="200" height="140" rx="24" fill="#fff"/><path d="M155 145l16-28h58l16 28z" fill="#fff"/><circle cx="200" cy="215" r="46" fill="#1e1a4d"/><circle cx="200" cy="215" r="27" fill="#2ad0b9"/><circle cx="272" cy="170" r="9" fill="#ff6b57"/>'},
+{x:'Çok büyütünce küçük kareler görünen bir görsel.',a:'p',y:'O küçük karelerin her biri bir pikseldir.',g:()=>{let o='<rect width="400" height="400" fill="#fff6ea"/>';const c=document.createElement('canvas');c.width=c.height=16;const x=c.getContext('2d');x.fillStyle='#fff6ea';x.fillRect(0,0,16,16);x.fillStyle='#f3a81c';x.beginPath();starPts(8,8.5,7.6,3.4).forEach(p=>x.lineTo(...p));x.fill();const d=x.getImageData(0,0,16,16).data;for(let i=0;i<256;i++)o+=`<rect x="${i%16*25}" y="${(i>>4)*25}" width="24.500" height="24.500" fill="rgb(${d[i*4]},${d[i*4+1]},${d[i*4+2]})"/>`;return o}},
+{x:'Matematiksel değerlerle, yani nokta, çizgi ve eğrilerle oluşturulan bir çizim.',a:'v',y:'Bu tam olarak vektörel çizimin tanımıdır.',g:'<rect width="400" height="400" rx="20" fill="#fff6ea"/><path d="M60 300C60 80 220 80 200 210S340 330 340 100" fill="none" stroke="#c93a2b" stroke-width="12"/><path d="M60 300V130M340 100V230M200 210l24-70M200 210l-24 70" stroke="#5b3fd6" stroke-width="3"/><path d="M48 288h24v24H48zM188 198h24v24h-24zM328 88h24v24h-24z" fill="#fff" stroke="#5b3fd6" stroke-width="5"/><g fill="#5b3fd6"><circle cx="60" cy="130" r="8"/><circle cx="340" cy="230" r="8"/><circle cx="224" cy="140" r="8"/><circle cx="176" cy="280" r="8"/></g>'},
+{x:'Duvar boyunda bir şenlik afişi çizilecek. Yazıların ve şekillerin kenarları bozulmamalı.',a:'v',y:'Afiş çok büyük basılır; vektörel çizim büyüyünce bozulmaz.',g:'<rect x="70" y="10" width="260" height="380" fill="#ff6b57"/><path d="M70 300Q200 230 330 300V390H70z" fill="#1e1a4d"/><circle cx="200" cy="200" r="66" fill="#ffc93c"/><path d="M200 134a66 66 0 0 1 0 132z" fill="#f3a81c"/><text x="200" y="88" text-anchor="middle" font-size="52" font-weight="800" fill="#fff">ŞENLİK</text><path d="M110 340h180M140 362h120" stroke="#fff" stroke-width="9" stroke-linecap="round"/>'}];
+const ask=(s,opts,ans,okT,noT,after)=>{const w=$('q');w.innerHTML=opts.map(o=>`<button data-o="${o[0]}">${o[1]}</button>`).join('');w.onclick=e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const o=b.dataset.o;if(o===ans){w.querySelectorAll('button').forEach(z=>z.disabled=true);b.classList.add('right');after?.();win(okT)}else{b.classList.add('wrong');b.disabled=true;const t=noT(o);if(t.soft)fb('no',t.soft);else miss(s,t)}}};
+function piksel(s){const p=pr(s.id),n=12,C=['#ff6b57','#ffc93c','#2f9e57','#2a7de1','#7d5cff','#1e1a4d','#ffffff'];let g=p.px||Array(n*n).fill(''),col=C[0],small=false,z=false,cu=0;
+shell(s,'Kendi piksel resmini yap','En az 15 kare boya: kalp, yüz, harf, ne istersen. Sonra boyutu en küçüğe, ardından en büyüğe getir ve farkı izle.','<div class="pix"><svg id="pg" viewBox="0 0 12 12" tabindex="0" role="application" aria-label="12’ye 12 piksel ızgarası. Ok tuşlarıyla gez, boşlukla boya."></svg></div>',
+`<div class="sw">${C.map((c,k)=>`<button data-c="${c}" aria-label="${['Kırmızı','Sarı','Yeşil','Mavi','Mor','Lacivert','Silmek için beyaz'][k]}" aria-pressed="${!k}" style="background:${c}"></button>`).join('')}</div><label>Boyut<input type="range" id="bs" min="8" max="100" value="80"></label><button id="cl">Temizle</button>`);
+const v=$('pg'),sz=()=>{const w=+$('bs').value;v.style.width=v.style.height=`min(${w}%,${w*.56}vh,${w*4}px)`};
+v.innerHTML=g.map((c,k)=>`<rect data-k="${k}" x="${k%n}" y="${k/n|0}" width="1" height="1" fill="${c||'#fff'}" stroke="#cfc4e6" stroke-width=".03"/>`).join('');sz();
+const put=k=>{if(z||k==null)return;g[k]=col==='#ffffff'?'':col;v.children[k].setAttribute('fill',col)},cnt=()=>g.filter(Boolean).length;
+const end=()=>{p.px=g;save();const c=cnt();if(z)return;if(c<15)fb('',`${c} kare boyadın. En az 15 olsun.`);else if(!small)fb('','Güzel oldu! Şimdi boyutu en küçüğe getir.')};
+v.onpointerdown=e=>{put(e.target.dataset.k);drag(e,x=>{const t=document.elementFromPoint(x.clientX,x.clientY);if(t?.parentNode===v)put(t.dataset.k)},end)};
+v.onkeydown=e=>{const d=arrows[e.key];if(d){e.preventDefault();v.children[cu].setAttribute('stroke-width','.03');const x=clamp(cu%n+d[0],0,n-1),y=clamp((cu/n|0)+d[1],0,n-1);cu=y*n+x;v.children[cu].setAttribute('stroke-width','.25')}else if(e.key===' '){e.preventDefault();put(cu);end()}};
+$('ctrl').querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{col=b.dataset.c;$('ctrl').querySelectorAll('[data-c]').forEach(q=>q.setAttribute('aria-pressed',q===b))});
+$('cl').onclick=()=>{if(z)return;g.fill('');[...v.children].forEach(q=>q.setAttribute('fill','#fff'));end()};
+$('bs').oninput=()=>{sz();const w=+$('bs').value;if(z)return;if(cnt()<15)return end();if(w<=14&&!small){small=true;fb('','Küçükken kareler neredeyse görünmüyor. Şimdi en büyüğe getir.')}else if(small&&w>=94){z=true;win('Resmin büyüyünce kareleri ortaya çıktı. <b>Piksel tabanlı</b> görseller küçük karelerden oluşur; fotoğraflar da böyledir.')}}}
+function vektor(s,i){if(i>6)return piksel(s);
+if(!i){shell(s,'Büyüteçle yakından bak','İki yıldız uzaktan aynı görünüyor. Büyüteci sonuna kadar aç ve kenarlarına bak. Hangisi piksel tabanlı?',
+`<div class="zoom"><figure><canvas id="cv" width="600" height="600"></canvas>A</figure><figure><svg id="sv" viewBox="0 0 150 150">${star2}</svg>B</figure></div>`,
+'<label>Büyüteç: <span id="zt">1 kat</span><input type="range" id="z" min="1" max="12" step=".5" value="1"></label><div class="two" id="q"></div>');
+const o=document.createElement('canvas');o.width=o.height=150;const x=o.getContext('2d');x.fillStyle='#fff6ea';x.fillRect(0,0,150,150);x.beginPath();starPts(75,78,62,27).forEach(p=>x.lineTo(...p));x.closePath();x.fillStyle='#ffc93c';x.strokeStyle='#b97800';x.lineWidth=5;x.lineJoin='round';x.fill();x.stroke();
+const c=$('cv').getContext('2d');c.imageSmoothingEnabled=false;
+const dz=()=>{const z=+$('z').value,w=150/z,k=(z-1)/11,cx=75+(92-75)*k,cy=75+(56-75)*k,X=clamp(cx-w/2,0,150-w),Y=clamp(cy-w/2,0,150-w);c.drawImage(o,X,Y,w,w,0,0,600,600);$('sv').setAttribute('viewBox',`${X} ${Y} ${w} ${w}`);$('zt').textContent=String(z).replace('.',',')+' kat';if(z>=6)$('q').querySelectorAll('button:not(.wrong,.right)').forEach(b=>{if(!$('next').hidden)return;b.disabled=false})};
+ask(s,[['a','A yıldızı'],['b','B yıldızı']],'a','Evet! A yıldızında küçük kareler göründü: <b>piksel tabanlı</b>. B yıldızının kenarı pürüzsüz kaldı: <b>vektörel</b>.',()=>'B yıldızının kenarı büyüyünce de pürüzsüz. Kareler hangisinde görünüyor?');
+$('q').querySelectorAll('button').forEach(b=>b.disabled=true);fb('','Cevap düğmeleri büyüteç en az 6 kat olunca açılır.');$('z').oninput=()=>{dz();if(+$('z').value>=6&&$('next').hidden&&!$('fb').className)fb('','')};dz();return}
+const m=V[i];shell(s,'Hangi tür uygun?',m.x+' Görseli doğru kutuya sürükle ya da kutuya tıkla.',`<div class="drop"><svg class="art drag" id="card" viewBox="0 0 400 400" aria-hidden="true">${typeof m.g==='function'?m.g():m.g}</svg><div class="two bins" id="q"></div></div>`,'');dragTo($('card'));
+ask(s,[['v','Vektörel'],['p','Piksel tabanlı']],m.a,'Doğru. '+m.y,()=>'Tekrar düşün: '+(m.a==='v'?'Büyütünce bozulmaması gereken ya da nokta ve çizgilerle kurulan işler hangi türdür?':'Karelerden oluşan görseller hangi türdür?'))}
+
+/* 3 afiş */
+const PN={zitlik:'Zıtlık',vurgu:'Vurgu',hizalama:'Hizalama',denge:'Denge'},GR='#2a2163';
+const A=[
+{k:'zitlik',t:'Başlık okunmuyor',x:'Koyu zeminde koyu yazı kaybolmuş. Başlığa öyle bir renk seç ki hemen okunsun.',o:'Koyu zemine açık renk koydun.',y:'<b>Zıtlık:</b> açık ile koyuyu yan yana koymak.'},
+{k:'vurgu',t:'Başlık dikkat çekmiyor',x:'Afişin en önemli ögesi başlık ama diğer yazılar kadar küçük. Onu öne çıkar.',o:'En önemli ögeyi büyüterek öne çıkardın.',y:'<b>Vurgu:</b> en önemli ögeyi büyük ya da farklı yapmak.'},
+{k:'hizalama',t:'Satırlar dağınık',x:'Üç bilgi satırını sağa sola sürükle, hepsi kesik çizgiden başlasın.',o:'Satırları aynı çizgiye göre sıraladın.',y:'<b>Hizalama:</b> ögeleri aynı çizgiye göre düzgün sıralamak.'},
+{k:'denge',t:'Afiş bir yana yatıyor',x:'Bütün gezegenler solda toplanmış, terazi eğilmiş. Gezegenleri sürükle, iki yana eşit dağıt.',o:'Ögeleri iki yana eşit dağıttın.',y:'<b>Denge:</b> ögeleri iki yana eşit dağıtmak.'}];
+function kendi(s){const p=pr(s.id),v=p.d||{t:'Okul Şenliği',bg:'#c93a2b',tc:'#8f1f14',sz:20,al:'x',pl:[[60,380],[110,420],[160,380],[330,400]]};let z=false;
+const BG=['#c93a2b','#1e1a4d','#0b7566','#ffd75e','#fff6ea'],TC=['#8f1f14','#fff6ea','#ffd75e','#1e1a4d','#0b7566'];
+shell(s,'Kendi afişini tasarla','Artık tasarımcı sensin. Dört lambayı da yak: afişin dört ilkeye de uysun.','<svg class="poster" id="po" viewBox="0 0 400 520" role="group" aria-label="Senin afişin"></svg>',
+`<div class="lamps" id="lm"></div><label>Başlık<input type="text" id="ti" maxlength="14" autocomplete="off"></label><label>Başlık boyutu<input type="range" id="sz" min="16" max="60"></label><b>Zemin rengi</b><div class="sw" id="bg">${BG.map((c,k)=>`<button data-v="${c}" aria-label="Zemin ${k+1}" style="background:${c}"></button>`).join('')}</div><b>Başlık rengi</b><div class="sw" id="tc">${TC.map((c,k)=>`<button data-v="${c}" aria-label="Yazı ${k+1}" style="background:${c}"></button>`).join('')}</div><b>Bilgi satırları</b><div class="row" id="al"><button data-v="start">Sola</button><button data-v="middle">Ortaya</button><button data-v="end">Sağa</button></div><p>Yıldızları da sürükleyip iki yana paylaştır.</p>`);
+const lum=h=>{const a=[1,3,5].map(k=>parseInt(h.slice(k,k+2),16)/255).map(x=>x<=.03928?x/12.92:((x+.055)/1.055)**2.4);return .2126*a[0]+.7152*a[1]+.0722*a[2]},rt=(a,b)=>{const[x,y]=[lum(a),lum(b)].sort((m,n)=>n-m);return(x+.05)/(y+.05)};
+$('ti').value=v.t;$('sz').value=v.sz;const po=$('po');
+const draw=()=>{const f=Math.min(v.sz,360/(Math.max(v.t.length,1)*.56)),ink=lum(v.bg)>.3?'#1e1a4d':'#ffffff',X={start:[36,36,36],middle:[200,200,200],end:[364,364,364],x:[36,150,80]}[v.al],an=v.al==='x'?'start':v.al,L=v.pl.filter(q=>q[0]<182).length,Q=v.pl.filter(q=>q[0]>218).length;
+po.innerHTML=`<rect width="400" height="520" fill="${v.bg}"/><path d="M0 470Q200 430 400 470V520H0z" fill="${ink}" opacity=".18"/><text x="200" y="${86+f*.3}" text-anchor="middle" font-size="${f}" font-weight="800" fill="${v.tc}">${esc(v.t)}</text>${['15 Ocak Cuma','Saat 13.00','Okul bahçesi'].map((t,k)=>`<text x="${X[k]}" y="${190+k*46}" text-anchor="${an}" font-size="22" font-weight="600" fill="${ink}">${t}</text>`).join('')}<path d="M200 345V455" stroke="${ink}" stroke-width="2" stroke-dasharray="6 7" opacity=".6"/>${v.pl.map((q,k)=>`<polygon data-k="${k}" tabindex="0" role="button" aria-label="Yıldız ${k+1}" points="${str(starPts(q[0],q[1],28,12))}" fill="${['#ffc93c','#f272ae','#2ad0b9','#ff8a5c'][k]}" stroke="${ink}" stroke-width="3" stroke-linejoin="round" style="cursor:grab"/>`).join('')}`;
+const ok=[['Zıtlık',rt(v.bg,v.tc)>=4.5&&v.t.trim()],['Vurgu',f>=34&&v.t.trim()],['Hizalama',v.al!=='x'],['Denge',L===2&&Q===2]];
+$('lm').innerHTML=ok.map(o=>`<span class="${o[1]?'on':''}">${o[0]}: ${o[1]?'tamam':'eksik'}</span>`).join('');
+for(const k of['bg','tc','al'])$(k).querySelectorAll('button').forEach(b=>{const on=b.dataset.v===v[k];b.setAttribute('aria-pressed',on);if(k==='al')b.className=on?'go':''});
+p.d=v;save();if(!z&&ok.every(o=>o[1])){z=true;win('Dört lamba da yandı! Zıtlık, vurgu, hizalama ve denge senin afişinde. İstersen süslemeye devam et.')}};
+$('ti').oninput=()=>{v.t=$('ti').value;draw()};$('sz').oninput=()=>{v.sz=+$('sz').value;draw()};
+for(const k of['bg','tc','al'])$(k).onclick=e=>{const b=e.target.closest('button');if(b){v[k]=b.dataset.v;draw()}};
+const mv=(k,x,y)=>{v.pl[k]=[clamp(x,30,370),clamp(y,350,480)];draw()};
+po.onpointerdown=e=>{const k=e.target.dataset.k;if(k==null)return;const a=pt(po,e),o=[...v.pl[k]];drag(e,x=>{const b=pt(po,x);mv(k,o[0]+b[0]-a[0],o[1]+b[1]-a[1])})};
+po.onkeydown=e=>{const k=e.target.dataset.k,d=arrows[e.key];if(k!=null&&d){e.preventDefault();mv(k,v.pl[k][0]+d[0]*20,v.pl[k][1]+d[1]*14);po.querySelector(`[data-k="${k}"]`).focus()}};draw()}
+function afis(s,i){if(i>3)return kendi(s);const m=A[i],v={col:i>0?'#ffd75e':'#3a2f7c',sz:i>1?52:21,ln:i>2?[40,40,40]:[60,170,105],pl:[[50,372],[96,412],[142,372],[172,424]]};let lock=false;
+const ctrl=i===0?`<div class="sw">${[['#3a2f7c','Koyu mor'],['#1a1547','Lacivert'],['#ffd75e','Açık sarı'],['#46329a','Mor'],['#fff6ea','Krem'],['#5a2350','Koyu bordo']].map(c=>`<button data-c="${c[0]}" aria-label="${c[1]}" title="${c[1]}" style="background:${c[0]}"></button>`).join('')}</div>`:i===1?'<label>Başlık boyutu<input type="range" id="sz" min="18" max="54" value="21"></label>':'';
+shell(s,m.t,m.x,'<svg class="poster" id="po" viewBox="0 0 400 520" role="group" aria-label="Bilim Şenliği afişi"></svg>',ctrl+'<button class="go" id="chk">Kontrol et</button><div id="qq" hidden><p style="font-weight:800;margin-bottom:8px">Hangi tasarım ilkesini kullandın?</p><div class="two" id="q"></div></div>');
+const LT=['15 Ocak Cuma','Saat 13.00','Okul bahçesi'],PC=['#ff6b57','#2ad0b9','#ffc93c','#f272ae'],po=$('po');
+const side=()=>[v.pl.filter(p=>p[0]<182).length,v.pl.filter(p=>p[0]>218).length];
+const draw=()=>{const[L,Q]=side(),f=document.activeElement?.dataset?.d;
+po.innerHTML=`<rect width="400" height="520" fill="${GR}"/><g fill="#6f5fc0"><circle cx="350" cy="50" r="4"/><circle cx="30" cy="180" r="3"/><circle cx="372" cy="210" r="5"/><circle cx="24" cy="36" r="4"/><circle cx="318" cy="298" r="4"/></g>
+<text x="200" y="${88+v.sz*.3}" text-anchor="middle" font-size="${v.sz}" font-weight="800" fill="${v.col}">Bilim Şenliği</text>
+${i===2?'<path d="M40 150V318" stroke="#ffc93c" stroke-width="3" stroke-dasharray="8 7"/>':''}
+${LT.map((t,k)=>`<g data-d="l${k}" ${i===2?'tabindex="0" role="slider" aria-label="'+t+' satırı" aria-valuenow="'+Math.round(v.ln[k])+'" style="cursor:ew-resize"':''}><rect x="${v.ln[k]}" y="${156+k*54}" width="190" height="44" rx="8" fill="${i===2?'#ffffff24':'#ffffff00'}"/><text x="${v.ln[k]+8}" y="${186+k*54}" font-size="23" font-weight="600" fill="#e9e4ff">${t}</text></g>`).join('')}
+${i===3?'<path d="M200 340V462" stroke="#ffc93c" stroke-width="3" stroke-dasharray="8 7"/>':''}
+${v.pl.map((p,k)=>`<g data-d="p${k}" transform="translate(${p})" ${i===3?'tabindex="0" role="button" aria-label="Gezegen '+(k+1)+'" style="cursor:grab"':''}><circle r="25" fill="${PC[k]}"/><path d="M0-25a25 25 0 0 1 0 50q18-25 0-50z" fill="#0003"/><ellipse rx="38" ry="9" fill="none" stroke="#fff" stroke-width="4" transform="rotate(-18)"/></g>`).join('')}
+${i===3?`<g transform="translate(200 484) rotate(${(Q-L)*3.500})"><rect x="-150" y="-5" width="300" height="10" rx="5" fill="#ffc93c"/></g><path d="M200 486l18 28h-36z" fill="#fff"/>`:''}`;
+if(f)po.querySelector(`[data-d=${f}]`)?.focus()};
+const mv=(d,x,y)=>{const k=+d[1];if(d[0]==='l'){v.ln[k]=clamp(Math.abs(x-40)<13?40:x,12,205)}else v.pl[k]=[clamp(x,40,360),clamp(y,352,436)];draw()};
+po.onpointerdown=e=>{const g=e.target.closest('[data-d]');if(!g||lock)return;const d=g.dataset.d;if(d[0]!==(i===2?'l':i===3?'p':'x'))return;const a=pt(po,e),k=+d[1],o=d[0]==='l'?[v.ln[k],0]:[...v.pl[k]];drag(e,x=>{const b=pt(po,x);mv(d,o[0]+b[0]-a[0],o[1]+b[1]-a[1])})};
+po.onkeydown=e=>{const g=e.target.closest('[data-d]'),r=arrows[e.key];if(!g||!r||lock)return;e.preventDefault();const d=g.dataset.d,k=+d[1];d[0]==='l'?mv(d,v.ln[k]+r[0]*14,0):mv(d,v.pl[k][0]+r[0]*20,v.pl[k][1]+r[1]*14)};
+app.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>{if(lock)return;v.col=b.dataset.c;app.querySelectorAll('[data-c]').forEach(z=>z.setAttribute('aria-pressed',z===b));draw()});
+if($('sz'))$('sz').oninput=e=>{v.sz=+e.target.value;draw()};
+$('chk').onclick=()=>{const[L,Q]=side(),ok=[()=>['#ffd75e','#fff6ea'].includes(v.col),()=>v.sz>=38,()=>Math.max(...v.ln)-Math.min(...v.ln)<4,()=>L===2&&Q===2][i]();
+if(!ok)return miss(s,['Başlık hâlâ zemine karışıyor. Zemin koyu; tersini dene.','Başlık hâlâ diğer yazılara yakın boyda. Daha da büyüt.','Satırların başlangıcı aynı çizgide değil.',`Solda ${L}, sağda ${Q} gezegen var. İki yan eşit olmalı.`][i]);
+lock=true;$('chk').hidden=true;if($('sz'))$('sz').disabled=true;fb('ok','Afiş düzeldi! '+m.o);$('qq').hidden=false;
+ask(s,mix(Object.entries(PN)),m.k,m.y,o=>i===1&&o==='zitlik'?{soft:'Büyük ile küçüğün farkı zıtlık da yaratır, haklısın. Ama en önemli ögeyi büyütüp öne çıkarmanın asıl adı başka.'}:`Bu ${PN[o].toLocaleLowerCase('tr')} değil. Şunu düşün: ${m.o}`)};draw()}
+
+/* 4 programlar */
+const PG=[['Inkscape',1],['Google Classroom',0],['Adobe Illustrator',1],['YouTube',0],['CorelDRAW',1],['Google Chrome',0]],TO=['kalem','secim','doldur','dugum','silgi','sekil'];
+const norm=t=>t.toLocaleLowerCase('tr').replace(/ı/g,'i').replace(/[^a-zçğöşü]/g,'');
+const lev=(a,b)=>{let p=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){const q=[i];for(let j=1;j<=b.length;j++)q[j]=Math.min(p[j]+1,q[j-1]+1,p[j-1]+(a[i-1]!==b[j-1]));p=q}return p[b.length]};
+const VP=[['inkscape','Inkscape'],['adobeillustrator','Adobe Illustrator'],['illustrator','Adobe Illustrator'],['coreldraw','CorelDRAW'],['corel','CorelDRAW'],['figma','Figma'],['affinitydesigner','Affinity Designer']];
+function program(s,i){
+if(!i){shell(s,'Üç programı bul','Bu altı isimden üçü vektörel çizim programı. Üçünü seç, sonra kontrol et.',`<div class="progs">${PG.map((p,k)=>`<button data-k="${k}" aria-pressed="false">${p[0]}</button>`).join('')}</div>`,'<button class="go" id="chk">Kontrol et</button>');
+const B=[...app.querySelectorAll('[data-k]')];B.forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'));
+$('chk').onclick=()=>{const on=B.filter(b=>b.getAttribute('aria-pressed')==='true').map(b=>PG[b.dataset.k]);if(on.length!==3)return fb('no',`Şu an ${on.length} isim seçili. Üç tane seçmelisin.`);const g=on.filter(p=>p[1]).length;if(g<3)return miss(s,`Seçtiklerinden ${g} tanesi doğru. Çizim yapmak için açtıklarını düşün.`);B.forEach(b=>b.disabled=true);$('chk').hidden=true;win('Doğru! Inkscape ücretsizdir; Adobe Illustrator ve CorelDRAW da vektörel çizim programıdır.')};return}
+if(i===1){shell(s,'Şimdi bakmadan yaz','Yazılıda isim seçmeyecek, yazacaksın. Vektörel çizim yapmak için kullanılan bir program adı yaz.',`<svg class="art" viewBox="0 0 400 300" aria-hidden="true"><rect x="30" y="14" width="340" height="222" rx="16" fill="#0b7566"/><rect x="44" y="28" width="312" height="194" rx="6" fill="#fff6ea"/><rect x="44" y="28" width="312" height="26" fill="#2ad0b9"/><g fill="#0b7566"><rect x="54" y="66" width="22" height="22" rx="4"/><rect x="54" y="96" width="22" height="22" rx="4"/><rect x="54" y="126" width="22" height="22" rx="4"/><rect x="54" y="156" width="22" height="22" rx="4"/></g><polygon points="${str(starPts(215,142,68,30))}" fill="#ffc93c" stroke="#5b3fd6" stroke-width="3"/>${starPts(215,142,68,30).map(p=>`<rect x="${p[0]-5}" y="${p[1]-5}" width="10" height="10" fill="#fff" stroke="#5b3fd6" stroke-width="3"/>`).join('')}<path d="M10 250h380l-18 26H28z" fill="#2ad0b9"/><path d="M160 250h80v9h-80z" fill="#0b7566"/></svg>`,'<label>Program adı<input type="text" id="pn" autocomplete="off" spellcheck="false" maxlength="40"></label><button class="go" id="chk">Kontrol et</button>');
+$('pn').onkeydown=e=>{if(e.key==='Enter')$('chk').click()};
+$('chk').onclick=()=>{const t=norm($('pn').value);if(t.length<3)return fb('no','Önce bir program adı yaz.');const h=VP.find(p=>lev(t,norm(p[0]))<=(t.length>5?2:0));if(!h)return miss(s,'Bu adı vektörel çizim programları arasında tanımadım. İpucu: Ücretsiz olanın adı “Ink” ile başlar.');$('pn').disabled=$('chk').disabled=true;win(`Doğru! Yazılışı: <b>${h[1]}</b>`)};return}
+const k=TO[i-2];shell(s,'Bu aracın adı ne?','Simgeyi adının üzerine sürükle ya da ada tıkla.',`<div class="drop"><div class="drag" id="card" style="width:min(60%,200px);aspect-ratio:1;background:#fffdf8;border-radius:36px;padding:6%;color:#0b7566">${ico(k)}</div><div class="two bins six" id="q"></div></div>`,'');dragTo($('card'));
+ask(s,Object.entries(I).map(e=>[e[0],e[1][0]]),k,I[k][2],o=>`Bu ${I[o][0].toLocaleLowerCase('tr')} değil. Simge sana ne yapmayı hatırlatıyor?`)}
+
+/* 5 mini çizim programı */
+const N='#1e1a4d';
+const O0=()=>[{id:'ucurtma',p:[[110,40],[150,90],[110,160],[70,90]],f:'#ff6b57'},{id:'duvar',p:[[270,250],[430,250],[430,380],[270,380]],f:'#ffffff'},{id:'cati',p:[[250,250],[350,236],[450,250]],f:'#c93a2b'},{id:'kapi',p:[[330,300],[370,300],[370,380],[330,380]],f:'#5b3fd6'},{id:'agac',p:[[520,60],[565,130],[545,130],[580,185],[532,185],[532,212],[508,212],[508,185],[460,185],[495,130],[475,130]],f:'#2f9e57'},{id:'hata',o:1,p:[[285,370],[415,262]],f:'#1e1a4d'}];
+const M=[
+{t:'Gökyüzüne güneş çiz',x:'Yeni bir yuvarlak şekil lazım. Doğru aracı seç, gökyüzünde basılı tutup sürükle.',u:['sekil'],h:'<circle cx="215" cy="70" r="42"/>',soft:{kalem:'Kalem de yeni bir şey çizer, ama düzgün bir daire için daha uygun bir araç var.'},ok:'Yeni şekil çizmek için <b>şekil aracı</b> kullanılır.'},
+{t:'Uçurtmanın ipini çiz',x:'Yeni bir çizgi lazım. Uçurtmanın altındaki noktadan çocuğun elindeki noktaya kadar çiz.',u:['kalem'],h:'<circle cx="110" cy="160" r="12"/><circle cx="163" cy="318" r="12"/>',soft:{},ok:'Yeni çizgi çizmek için <b>kalem aracı</b> kullanılır.'},
+{t:'Çatının tepesini kaldır',x:'Çatı çökmüş. Tepe köşesini tutup kesik çizgili noktaya kadar yukarı çek.',u:['dugum'],h:'<circle cx="350" cy="165" r="14"/>',ok:'Şeklin köşelerini düzenlemek için <b>düğüm aracı</b> kullanılır.'},
+{t:'Evin duvarını boya',x:'Beyaz duvarın içini renklendir. Önce aracı, sonra rengi seç, sonra duvara tıkla.',u:['doldur'],h:'',ok:'Şeklin içini renklendirmek için <b>doldurma aracı</b> kullanılır.'},
+{t:'Uçan ağacı yere indir',x:'Ağaç havada kalmış. Onu tut ve kesik çizgili yere taşı.',u:['secim'],h:'<ellipse cx="520" cy="376" rx="52" ry="13"/>',ok:'Şekli seçip taşımak için <b>seçim aracı</b> kullanılır.'},
+{t:'Yanlış çizgiyi sil',x:'Evin üzerinde hatalı bir çizgi kalmış. Yalnızca onu sil.',u:['silgi','secim'],h:'',ok:'Hatalı çizgiyi silmek için <b>silgi aracı</b> kullanılır. Silgi yoksa: seçim aracıyla seç, sonra Delete tuşuna bas.'},
+{t:'Serbest çizim',x:'Bütün araçlar senin. Resme bulut, çit, pencere, ne istersen ekle. Bitince Devam’a bas.',u:Object.keys(I),h:''}];
+const COL=['#ffc93c','#ff8a5c','#f272ae','#7d5cff','#2ad0b9','#fffdf8'];
+function cizim(s,i){const m=M[i],p=pr(s.id),free=i===6;let O=JSON.parse(JSON.stringify(i&&p.o||O0())),tool='',col=COL[0],sel=null,sh='ell',H=[],over=false,tmp=null;const bad={};
+shell(s,m.t,m.x,`<div style="width:100%"><div class="tools">${Object.keys(I).map(k=>`<button data-t="${k}" aria-pressed="false">${ico(k)}${I[k][0].replace(' aracı','')}</button>`).join('')}</div><svg id="ed" viewBox="0 0 600 420" tabindex="0" role="application" aria-label="Çizim alanı"></svg></div>`,
+`<div id="opt" class="row" hidden></div>${free?'<div class="two"><button id="un">Geri al</button><button id="de">Seçileni sil</button></div>':''}`);
+const ed=$('ed'),snap=()=>JSON.stringify(O),back=()=>{O=JSON.parse(H.pop());sel=null;draw()};
+const shape=o=>{const st=`stroke="${N}" stroke-width="${o.o?7:3}" stroke-linejoin="round" stroke-linecap="round" data-i="${o.id}"`;if(o.e){const[a,b]=o.p;return`<ellipse cx="${(a[0]+b[0])/2}" cy="${(a[1]+b[1])/2}" rx="${Math.abs(a[0]-b[0])/2}" ry="${Math.abs(a[1]-b[1])/2}" fill="${o.f}" ${st}/>`}return o.o?`<polyline points="${str(o.p)}" fill="none" ${st.replace(N,o.f)}/><polyline points="${str(o.p)}" fill="none" stroke="transparent" stroke-width="26" data-i="${o.id}"/>`:`<polygon points="${str(o.p)}" fill="${o.f}" ${st}/>`};
+const draw=()=>{ed.innerHTML=`<rect width="600" height="420" fill="#bfe8fa"/><path d="M0 330Q150 300 300 335T600 325V420H0z" fill="#8fd694"/><path d="M0 378Q300 360 600 380V420H0z" fill="#6cc07a"/>
+<g stroke="${N}" stroke-width="3" stroke-linecap="round"><path d="M200 384v-28M184 384l6-30M200 326l-34-10M200 330l22 20" fill="none" stroke-width="7"/><path d="M182 320h24v40h-24z" fill="#ffc93c"/><circle cx="194" cy="302" r="17" fill="#ffd9b8"/><path d="M178 298q4-18 20-15 14 3 12 17-16-8-32-2z" fill="#5a2a08"/></g>
+${O.map(shape).join('')}${tmp?shape(tmp):''}
+${over?'':`<g fill="#ffffff66" stroke="#b81c63" stroke-width="4" stroke-dasharray="7 6" pointer-events="none">${m.h}</g>`}
+${sel&&tool==='secim'?(()=>{const o=O.find(z=>z.id===sel);if(!o)return'';const X=o.p.map(q=>q[0]),Y=o.p.map(q=>q[1]),a=Math.min(...X)-9,b=Math.min(...Y)-9;return`<rect x="${a}" y="${b}" width="${Math.max(...X)+9-a}" height="${Math.max(...Y)+9-b}" fill="none" stroke="#5b3fd6" stroke-width="3" stroke-dasharray="6 5" pointer-events="none"/>`})():''}
+${tool==='dugum'?O.filter(o=>free||o.id==='cati').map(o=>o.p.map((q,k)=>`<rect x="${q[0]-8}" y="${q[1]-8}" width="16" height="16" fill="#fff" stroke="#5b3fd6" stroke-width="4" data-n="${o.id}|${k}" style="cursor:move"/>`).join('')).join(''):''}`};
+const opt=()=>{const o=$('opt'),c=tool==='doldur'||(free&&(tool==='sekil'||tool==='kalem'));o.hidden=!(c||(free&&tool==='sekil'));o.innerHTML=(c?`<div class="sw">${COL.map(k=>`<button data-c="${k}" aria-label="Renk ${COL.indexOf(k)+1}" aria-pressed="${k===col}" style="background:${k}"></button>`).join('')}</div>`:'')+(free&&tool==='sekil'?`<div class="two" style="width:100%"><button data-s="ell" class="${sh==='ell'?'go':''}">Daire</button><button data-s="rect" class="${sh==='rect'?'go':''}">Dikdörtgen</button></div>`:'')};
+$('opt').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.c)col=b.dataset.c;if(b.dataset.s)sh=b.dataset.s;opt()};
+app.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{if(over)return;tool=b.dataset.t;sel=null;app.querySelectorAll('[data-t]').forEach(z=>z.setAttribute('aria-pressed',z===b));opt();draw();if(!free)fb('',`${I[tool][0]} seçildi. Şimdi çizim alanında kullan.`)});
+const good=()=>{if(free){p.o=O;save();return}over=true;p.o=O;sel=null;save();draw();win('Oldu! '+m.ok)};
+const del=()=>{if(!sel||over)return;if(!free&&(i!==5||sel!=='hata'))return fb('no','Bu şekil resimde kalmalı.');H.push(snap());O=O.filter(o=>o.id!==sel);sel=null;draw();good()};
+const id=()=>'n'+Date.now()+(Math.random()*99|0);
+ed.onpointerdown=e=>{if(over)return;ed.focus({preventScroll:true});if(!tool){e.preventDefault();return fb('no','Önce araç kutusundan bir araç seç.')}
+if(!m.u.includes(tool)){e.preventDefault();if(m.soft?.[tool])return fb('no',m.soft[tool]);const t=`${I[tool][2]} Bu iş için başka bir araç gerekiyor.`;if(bad[tool])return fb('no',t);bad[tool]=1;return miss(s,t)}
+const a=pt(ed,e),hit=e.target.dataset.i,o=O.find(z=>z.id===hit);
+if(tool==='sekil'||tool==='kalem'){const L=tool==='kalem';tmp={id:id(),p:[a,a],f:L?(free?(col==='#fffdf8'?col:col):N):i===0?'#ffc93c':col,...(L?{o:1}:sh==='ell'?{e:1}:{})};
+return drag(e,x=>{const b=pt(ed,x).map((z,k)=>clamp(z,0,k?420:600));tmp.p=tmp.e||tmp.o?[a,b]:[a,[b[0],a[1]],b,[a[0],b[1]]];draw()},()=>{const n=tmp,q=n.p.length>2?n.p[2]:n.p[1],w=Math.abs(q[0]-a[0]),h=Math.abs(q[1]-a[1]);tmp=null;
+if(L?Math.hypot(w,h)<15:w<14||h<14){draw();return fb('no','Çok küçük oldu. Basılı tut ve sürükle.')}
+if(i===0&&(w<34||h<34||(a[1]+q[1])/2>230)){draw();return fb('no','Güneşi gökyüzüne ve biraz daha büyük çiz.')}
+if(i===1){const K=[110,160],E=[163,318],d=(u,v)=>Math.hypot(u[0]-v[0],u[1]-v[1]);if(!(d(a,K)<34&&d(q,E)<34||d(a,E)<34&&d(q,K)<34)){draw();return fb('no','İp iki işaretli noktayı birleştirmeli.')}n.p=[K,E]}
+H.push(snap());O.push(n);draw();good()})}
+if(tool==='dugum'){const n=e.target.dataset.n;if(!n)return fb('no','Beyaz karelerden birini tutup sürükle. Onlar düğümdür.');const[q,k]=n.split('|'),z=O.find(w=>w.id===q);H.push(snap());return drag(e,x=>{const b=pt(ed,x);z.p[k]=[clamp(b[0],0,600),clamp(b[1],0,420)];draw()},()=>{if(free)return good();if(+k!==1){back();return fb('no','Bu köşe yerinde kalsın. Ortadaki tepe düğümünü tut.')}if(Math.hypot(z.p[1][0]-350,z.p[1][1]-165)<30){z.p[1]=[350,165];good()}else fb('no','Yaklaştın. Tepeyi kesik çizgili noktaya getir.')})}
+if(tool==='doldur'){e.preventDefault();if(!o)return fb('no','Bir şeklin içine tıkla.');if(!free&&hit!=='duvar')return fb('no','Bu şekil zaten boyalı. Beyaz duvara tıkla.');if(!free&&col==='#fffdf8')return fb('no','Duvar zaten beyaz. Başka bir renk seç.');H.push(snap());o.f=col;draw();return good()}
+if(tool==='silgi'){e.preventDefault();if(!o)return fb('no','Silmek istediğin çizgiye tıkla.');if(!free&&hit!=='hata')return fb('no','Bu şekil resimde kalmalı. Yalnızca hatalı çizgiyi sil.');H.push(snap());O=O.filter(z=>z!==o);draw();return good()}
+if(!o){sel=null;return draw()}sel=hit;draw();
+if(i===5)return e.preventDefault(),hit==='hata'?fb('','Çizgi seçildi. Şimdi klavyeden Delete tuşuna bas ya da silgi aracını kullan.'):fb('no','Hatalı çizgiyi seç.');
+if(i===4&&hit!=='agac')return e.preventDefault(),fb('no','Bu yerinde kalsın. Ağacı tut.');
+const o0=o.p.map(q=>[...q]);H.push(snap());drag(e,x=>{const b=pt(ed,x);o.p=o0.map(q=>[q[0]+b[0]-a[0],q[1]+b[1]-a[1]]);draw()},()=>{if(free)return good();const X=(o.p[5][0]+o.p[6][0])/2,Y=o.p[5][1];if(Math.abs(X-520)<45&&Math.abs(Y-378)<32){o.p=o.p.map(q=>[q[0]+520-X,q[1]+378-Y]);good()}else fb('no','Ağacın gövdesini kesik çizgili yere oturt.')})};
+ed.onkeydown=e=>{if((e.key==='Delete'||e.key==='Backspace')&&tool==='secim'){e.preventDefault();del()}};
+if(free){$('un').onclick=()=>{if(H.length){back();good()}};$('de').onclick=()=>sel?del():fb('no','Önce seçim aracıyla bir şekil seç.');$('next').hidden=false}
+draw()}
+
+/* hız turu */
+const HA=['Kalem aracı','Düğüm aracı','Doldurma aracı','Seçim aracı','Silgi aracı'],HD=['Zıtlık','Vurgu','Hizalama','Denge'],HI=['Parlaklık','Kontrast','Kırpma','Döndürme'],HT=['Vektörel','Piksel tabanlı'],HP=['Inkscape','YouTube','Google Classroom','Google Chrome'];
+const HQ=[['Yeni bir çizgi çizmek',0,HA],['Şeklin köşelerini düzenlemek',1,HA],['Şeklin içini renklendirmek',2,HA],['Şekli seçip başka yere taşımak',3,HA],['Hatalı bir çizgiyi silmek',4,HA],['Açık ile koyuyu yan yana koymak',0,HD],['En önemli ögeyi farklı yapıp öne çıkarmak',1,HD],['Ögeleri aynı çizgiye göre sıralamak',2,HD],['Ögeleri iki yana eşit dağıtmak',3,HD],['Fotoğrafın tamamını açar ya da koyulaştırır',0,HI],['Açık ve koyu tonların farkını değiştirir',1,HI],['Görselin istenmeyen kısımlarını çıkarır',2,HI],['Yan duran fotoğrafı düzeltir',3,HI],['Büyütünce bozulmaz',0,HT],['Küçük karelerden oluşur',1,HT],['Nokta, çizgi ve eğrilerle çizilir',0,HT],['Telefonla çekilen fotoğraf',1,HT],['Afişe de rozete de basılacak logo',0,HT],['Vektörel çizim programı',0,HP]];
+function hiz(s){const p=pr(s.id);shell(s,'Hazır mısın?','45 saniyen var. Seviyeyi geçmek için en az 5 doğru, üç yıldız için 14 doğru gerekiyor. Yanlışta süren akmaya devam eder.',`<div class="race" id="rc0"><div style="font:800 64px 'Baloo 2',sans-serif">45</div><p>saniye${p.rec?` · rekorun ${p.rec} doğru`:''}</p></div>`,'<button class="go" id="bas">Süreyi başlat</button>');
+$('bas').onclick=()=>{$('bas').hidden=true;fb('','');let sc=0,st=0,bad=[],dk=[],cur,lock=false;const t0=performance.now();
+$('rc0').innerHTML='<div class="sc"><span id="hs1"></span><span id="hs2"></span></div><div class="meter"><i id="tb"></i></div><h2 id="hq"></h2><div class="two" id="ho"></div>';
+const ask1=()=>{if(!dk.length)dk=mix(HQ);const c=dk.pop();cur=c;lock=false;const a=c[2][c[1]];$('hq').textContent=c[0];$('ho').innerHTML=mix([a,...mix(c[2].filter(x=>x!==a)).slice(0,3)]).map(x=>`<button>${x}</button>`).join('');$('hs1').textContent=sc+' doğru';$('hs2').textContent=st>1?st+' seri!':''};
+$('ho').onclick=e=>{const b=e.target.closest('button');if(!b||lock)return;lock=true;const a=cur[2][cur[1]],ok=b.textContent===a;[...$('ho').children].forEach(x=>{if(x.textContent===a)x.className='right';else if(x===b)x.className='wrong'});
+if(ok){sc++;st++;face('ok');beep([500+st*40])}else{st=0;face('no');beep([200]);if(!bad.some(x=>x[0]===cur[0]))bad.push([cur[0],a])}setTimeout(()=>$('ho')&&!over&&ask1(),ok?280:1100)};
+let over=false;const tm=setInterval(()=>{const b=$('tb');if(!b)return clearInterval(tm);const l=45-(performance.now()-t0)/1000;b.style.width=Math.max(0,l/45*100)+'%';if(l>0)return;clearInterval(tm);over=true;p.sc=sc;p.bad=bad.slice(0,6);p.rec=Math.max(p.rec||0,sc);
+if(sc<5){save();shell(s,'Süre bitti',`${sc} doğru yaptın. Geçmek için 5 doğru gerekiyor, bir daha dene!`,`<div class="race"><div style="font:800 64px 'Baloo 2',sans-serif">${sc}</div><p>doğru</p></div>`,'<button class="go" id="bas">Tekrar dene</button>');fb('no',bad.length?'Şunlara bak: '+bad.slice(0,3).map(x=>`${x[0]}: <b>${x[1]}</b>`).join('; '):'Acele etmeden ama durmadan cevapla.');$('bas').onclick=()=>hiz(s);return}
+p.i=1;save();show();scrollTo(0,0)},100);ask1()}}
+
+/* 7 deneme */
+const Q=[
+[['Kontrast ayarı bir fotoğrafta neyi değiştirir?','Açık ve koyu tonlar arasındaki farkı artırır ya da azaltır.'],['Parlaklık ayarı bir fotoğrafta neyi değiştirir?','Fotoğrafın ne kadar aydınlık ya da karanlık olduğunu değiştirir.'],['Bir fotoğrafın kenarında istemediğin bir çöp kutusu var. Hangi işlemi yaparsın?','Kırpma. Görselin istenmeyen kısımlarını çıkarır.']],
+[['Bir fotoğrafı çok büyüttüğümüzde küçük kareler görünüyor. Bu fotoğraf hangi türde bir görseldir?','Piksel tabanlı bir görseldir.'],['Okul logosu hem küçük bir rozete hem de büyük bir afişe basılacak. Hangi çizim türünü seçersin, neden?','Vektörel çizim. Çünkü büyütünce bozulmaz.'],['Vektörel çizim ile piksel tabanlı görsel büyütülünce ne olur?','Vektörel çizim bozulmaz. Piksel tabanlı görsel bulanıklaşır, kareler görünür.']],
+[['Bir afişte başlığı koyu bir zemin üzerine açık renkle yazmak hangi tasarım ilkesiyle ilgilidir?','Zıtlık (kontrast).'],['Bir afişte başlığın dikkat çekmesi için hangi tasarım ilkesinden yararlanırız?','Vurgu ya da zıtlık.'],['Ögeleri aynı çizgiye göre düzgün sıralamaya ne denir?','Hizalama.']],
+[['Bir vektörel çizim programının adını yazınız.','Inkscape, Adobe Illustrator ya da CorelDRAW. Biri yeterli.'],['Vektörel çizim programlarındaki araçlardan üç tanesini yazınız.','Seçim, düğüm, kalem, şekil, doldurma, silgi. Herhangi üçü yeterli.'],['Ücretsiz bir vektörel çizim programının adını yazınız.','Inkscape.']],
+[['Vektörel çizimde bir şekli seçip başka bir yere taşımak için hangi aracı kullanırsınız?','Seçim aracı.'],['Bir şeklin köşelerini düzenlemek için hangi aracı kullanırsınız?','Düğüm aracı.'],['Hatalı bir çizgiyi silmek için hangi aracı kullanırsınız? Bu araç yoksa ne yaparsınız?','Silgi aracı. Yoksa şekli seçim aracıyla seçip Delete tuşuna basarım.']]];
+function deneme(s,i){const p=pr(s.id);p.k??=0;p.a??=[];p.w??=[];const[q,a]=Q[i][p.k%3];
+shell(s,`Soru ${i+1}`,q,`<div style="width:100%;display:grid;gap:10px"><label style="color:#fff" for="an">Cevabın</label><textarea id="an" rows="8" maxlength="400" spellcheck="false" placeholder="Yazılıdaymış gibi yaz"></textarea></div>`,`<button class="go" id="chk">Cevabımı kontrol et</button><div id="md" hidden><div class="model"><b>Örnek cevap</b><br>${a}</div><p style="font-weight:800;margin:12px 0 8px">Seninki aynı anlama geliyor mu?</p><div class="two"><button id="y">Evet, doğru</button><button id="n">Hayır, tekrar etmeliyim</button></div></div>`);
+$('an').value=p.a[i]||'';$('an').oninput=()=>{p.a[i]=$('an').value;save()};
+$('chk').onclick=()=>{if($('an').value.trim().length<3)return fb('no','Önce kendi cevabını yaz. Bilmiyorsan “bilmiyorum” yazabilirsin.');fb('','');$('an').disabled=true;$('chk').hidden=true;$('md').hidden=false};
+const mark=g=>{p.w[i]=g?0:1;p.err=p.w.reduce((x,y)=>x+(y||0),0);p.i++;save();show();scrollTo(0,0)};$('y').onclick=()=>mark(1);$('n').onclick=()=>mark(0)}
+
+/* sonuç */
+let rs=0;
+function sonuc(){app.style.setProperty('--c','#5b3fd6');const tot=ST.reduce((a,s)=>a+(P[s.id]?.best||0),0),w=P.deneme?.w||[],again=ST.slice(0,5).filter((s,k)=>w[k]||(P[s.id]?.best||0)<2).filter(s=>isOpen(s.id));
+app.innerHTML=`<div class="head"><h1>Sonuç kartım</h1></div><div class="work"><div class="stage"><div class="res"><svg viewBox="0 0 200 150" style="height:150px;margin:auto" aria-hidden="true"><path d="M58 30Q20 26 30 58T72 84M142 30q38-4 28 28t-42 26" fill="none" stroke="#e39a10" stroke-width="10"/><path d="M52 18h96q2 78-48 88-50-10-48-88z" fill="#ffc93c"/><path d="M100 18h48q2 78-48 88z" fill="#e8a51e"/><ellipse cx="100" cy="18" rx="48" ry="9" fill="#a86f00"/><path d="M92 104h16v20H92z" fill="#e8a51e"/><path d="M62 122h76v22H62z" fill="#7d5cff"/><polygon points="${str(starPts(100,58,20,9))}" fill="#ff6b57"/></svg><div class="tot"><span id="nm"></span><span>${tot} / ${ST.length*3} yıldız</span></div>${ST.map(s=>`<div><span>${s.t}</span>${stars(P[s.id]?.best||0)}</div>`).join('')}</div></div>
+<div class="panel"><label>Adın<input type="text" id="ad" maxlength="30" autocomplete="off"></label><p>${again.length?'Sınavdan önce bu seviyelere bir daha uğra:':'Bütün konular tamam. Sınava hazırsın, başarılar!'}</p>${again.length?`<div class="row">${again.map(s=>`<button data-g="${s.id}">${s.t}</button>`).join('')}</div>`:''}<button class="go" id="nq" ${isOpen('deneme')?'':'disabled'}>${P.deneme?.best?'Yeni sorularla deneme çöz':'Yazılı denemesine geç'}</button><p style="color:var(--soft)">Bu kartı öğretmenine göster. Sonuçlar yalnızca bu cihazda durur.</p><button id="rs">Her şeyi sıfırla</button></div></div>`;
+const nm=()=>$('nm').textContent=P.ad||'Toplam';$('ad').value=P.ad||'';nm();$('ad').oninput=e=>{P.ad=e.target.value;save();nm()};
+app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{const g=b.dataset.g;P[g]={...pr(g),i:0,err:0};save();go(g)});
+$('nq').onclick=()=>{const d=P.deneme;if(!d||d.i>=5)P.deneme={i:0,err:0,best:d?.best||0,k:d?(d.k||0)+1:0};save();go('deneme')};
+rs=0;$('rs').onclick=()=>{if(!rs){rs=1;$('rs').textContent='Emin misin? Tüm yıldızlar silinir. Silmek için tekrar bas.';return}P={};save();go('giris')}}
+
+/* gezinme */
+const LK='<svg viewBox="0 0 24 24" width="22" aria-hidden="true"><path d="M7 11V8a5 5 0 0 1 10 0v3" fill="none" stroke="currentColor" stroke-width="2.500"/><rect x="4" y="10.500" width="16" height="11" rx="3" fill="currentColor"/></svg>';
+const cur=()=>{const h=location.hash.slice(1);return R.includes(h)?h:'giris'};let view='giris';
+const go=id=>{view=id;if(location.hash!=='#'+id)location.hash=id;show();scrollTo(0,0)};
+function nav(){$('nav').innerHTML=ST.map((s,k)=>`<button data-g="${s.id}" class="${P[s.id]?.best?'ok':''}" aria-current="${view===s.id}" aria-label="Seviye ${k+1}: ${s.t}${isOpen(s.id)?'':', kilitli'}" title="${s.t}" ${isOpen(s.id)?'':'disabled'}>${isOpen(s.id)?k+1:LK}</button>`).join('')+`<button data-g="sonuc" aria-current="${view==='sonuc'}" aria-label="Sonuç kartım" title="Sonuç kartım"><svg viewBox="0 0 24 24" width="24" style="display:block;margin:auto"><polygon points="${SP}" fill="currentColor"/></svg></button>`}
+$('nav').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.g)};
+const FN={foto,vektor,afis,program,cizim,hiz,deneme};
+function show(){if(view!=='giris'&&view!=='sonuc'&&!isOpen(view)){view='giris';location.hash='giris'}nav();$('snd').textContent='Ses: '+(P.snd?'açık':'kapalı');$('snd').setAttribute('aria-pressed',!!P.snd);$('home').hidden=view!=='giris';app.hidden=view==='giris';
+if(view==='giris'){app.innerHTML='';$('list').innerHTML=ST.map((s,k)=>{const o=isOpen(s.id);return`<button data-g="${s.id}" class="${o&&!P[s.id]?.best?'now':''}" ${o?'':'disabled'} style="--c:${s.c};--l:${s.l}"><b>${o?k+1:LK}</b><h2>${s.t}</h2><span>${o?s.d:`Açmak için ${k}. seviyeyi bitir.`}</span>${o?stars(P[s.id]?.best||0):''}</button>`}).join('');$('start').textContent=ST.some(s=>P[s.id])?'Devam et':'Başla';return}
+if(view==='sonuc')return sonuc();const s=ST.find(x=>x.id===view),p=pr(s.id);
+if(p.i>=s.n){if(s.id==='deneme'){const n=p.err?p.err<3?2:1:3;p.best=Math.max(p.best,n);save();view='sonuc';if(location.hash!=='#sonuc')location.hash='sonuc';nav();return sonuc()}return done(s)}FN[s.id](s,p.i)}
+$('list').onclick=e=>{const b=e.target.closest('button');if(b)go(b.dataset.g)};
+$('start').onclick=()=>go((ST.find(s=>!P[s.id]?.best)||{id:'sonuc'}).id);
+addEventListener('hashchange',()=>{const c=cur();if(c!==view){view=c;show()}});
+
+$('snd').onclick=()=>{P.snd=!P.snd;save();$('snd').textContent='Ses: '+(P.snd?'açık':'kapalı');$('snd').setAttribute('aria-pressed',P.snd);beep([523,784])};
+/* öğretmen: başlığa art arda 5 kez tıklayınca bütün seviyeler açılır */
+let tc=0,tt;document.querySelector('#bar a').addEventListener('click',()=>{clearTimeout(tt);tt=setTimeout(()=>tc=0,1500);if(++tc===5){tc=0;P.all=!P.all;save();show()}});
+
+/* kapak yıldızı */
+const hp=starPts(235,168,128,58),hd=()=>{$('hstar').innerHTML=`<polygon points="${str(hp.map(q=>[q[0]+10,q[1]+12]))}" fill="#b9750a"/><polygon points="${str(hp)}" fill="url(#g1)"/><polygon points="${str(hp)}" fill="none" stroke="#fff" stroke-width="2.500"/>`+hp.map((q,k)=>`<g data-h="${k}" style="cursor:move"><circle cx="${q[0]}" cy="${q[1]}" r="20" fill="transparent"/><rect x="${q[0]-7}" y="${q[1]-7}" width="14" height="14" fill="#fff" stroke="#1e1a4d" stroke-width="3"/></g>`).join('')};hd();
+$('hs').onpointerdown=e=>{const g=e.target.closest('[data-h]');if(g)drag(e,x=>{const b=pt($('hs'),x);hp[g.dataset.h]=[clamp(b[0],8,452),clamp(b[1],8,392)];hd()})};
+$('px').innerHTML=['#ff6b57','#ffb0a4','#d9483a','#ffb0a4','#ff6b57','#ff8f7f','#d9483a','#ff8f7f','#ffb0a4'].map((c,k)=>`<rect x="${36+k%3*24}" y="${196+(k/3|0)*24}" width="24" height="24" fill="${c}"/>`).join('');
+
+const start=d=>{try{P=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}if(d?.P)P=d.P;view=cur();show()};
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({P}));hot?.ready?hot.ready(start):start(hot?.data??{});
+}
+</script>
+</body>
+</html>
